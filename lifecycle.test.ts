@@ -284,7 +284,7 @@ describe("next-prompt lifecycle", () => {
 
 	test("accepts a visible suggestion with Right Arrow in every render mode", async () => {
 		for (const mode of ["widget", "ghost", "both"]) {
-			for (const input of ["\x1b[C", "\x1bOC", "\x1b[1;1C"]) {
+			for (const input of ["\x1b[C", "\x1bOC", "\x1b[1;1C", "\x1b[1;1:1C"]) {
 				pluginSettings.renderMode = mode;
 				const harness = createHarness();
 				await harness.handlers.session_start?.({}, harness.ctx);
@@ -300,6 +300,22 @@ describe("next-prompt lifecycle", () => {
 				expect(harness.widget).toBeUndefined();
 			}
 		}
+	});
+
+	test("ignores a kitty Right Arrow release", async () => {
+		const harness = createHarness();
+		await harness.handlers.session_start?.({}, harness.ctx);
+		await harness.handlers.agent_end?.(
+			{ messages: conversationMessages() },
+			harness.ctx,
+		);
+
+		harness.editorText = "";
+		expect(harness.terminalInput?.("\x1b[1;1:3C")).toBeUndefined();
+		expect(harness.editorText).toBe("");
+		expect(harness.widget).toEqual([
+			"↳ next: run the focused tests  (Alt+/ to accept)",
+		]);
 	});
 
 	test("restores ghost Right Arrow acceptance after a session switch", async () => {
