@@ -22,7 +22,7 @@ The render modes are:
 
 ## Install
 
-Clone the repository into OMP's user extension directory:
+Requires OMP 19.2.1 or later. Clone the repository into OMP's user extension directory:
 
 ```bash
 git clone --branch main https://github.com/CrazyCoder/omp-next-prompt-extension \

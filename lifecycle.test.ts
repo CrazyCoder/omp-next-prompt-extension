@@ -1,6 +1,5 @@
 import {
 	afterEach,
-	beforeAll,
 	beforeEach,
 	describe,
 	expect,
@@ -8,10 +7,9 @@ import {
 	test,
 	vi,
 } from "bun:test";
-import {
-	type AutocompleteProviderFactory,
-	type ExtensionAPI,
-	initTheme,
+import type {
+	AutocompleteProviderFactory,
+	ExtensionAPI,
 } from "@oh-my-pi/pi-coding-agent";
 
 interface SuggestionResponse {
@@ -225,9 +223,6 @@ function createHarness() {
 }
 
 
-beforeAll(async () => {
-	await initTheme();
-});
 beforeEach(() => {
 	for (const key of Object.keys(pluginSettings)) delete pluginSettings[key];
 	getPluginSettings.mockClear();
