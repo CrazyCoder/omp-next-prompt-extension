@@ -1,7 +1,7 @@
 import { completeSimple } from "@oh-my-pi/pi-ai";
 import type { ExtensionAPI, ExtensionContext } from "@oh-my-pi/pi-coding-agent";
 import { getPluginSettings } from "@oh-my-pi/pi-coding-agent/extensibility/plugins";
-import { matchesKey } from "@oh-my-pi/pi-tui";
+import { decodeKey } from "@oh-my-pi/pi-tui/driver/input/keys";
 
 import {
 	buildSuggestionContext,
@@ -13,6 +13,15 @@ import {
 	normalizeSuggestion,
 	type SuggestionRenderMode,
 } from "./logic";
+
+// Only the arrow's own sequence matters here, and no alias of it depends on
+// the kitty or Backspace flags.
+const KEY_DECODE_CONTEXT = { kitty: false, backspaceIsCtrl: false } as const;
+
+function isRightArrow(data: string): boolean {
+	const key = decodeKey(data, KEY_DECODE_CONTEXT);
+	return key?.id === "right" && key.kind !== "release";
+}
 
 const PLUGIN_NAME = "@crazycoder/omp-next-prompt-extension";
 const RENDER_MODE_SETTING = "renderMode";
@@ -250,7 +259,7 @@ export default function nextPromptExtension(pi: ExtensionAPI): void {
 			if (
 				suggestion &&
 				editorTextBefore.length === 0 &&
-				matchesKey(data, "right")
+				isRightArrow(data)
 			) {
 				return acceptSuggestion(ctx) ? { consume: true } : undefined;
 			}

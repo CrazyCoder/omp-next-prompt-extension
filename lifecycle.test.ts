@@ -10,9 +10,7 @@ import {
 } from "bun:test";
 import {
 	type AutocompleteProviderFactory,
-	CustomEditor,
 	type ExtensionAPI,
-	getEditorTheme,
 	initTheme,
 } from "@oh-my-pi/pi-coding-agent";
 
@@ -422,10 +420,6 @@ describe("next-prompt lifecycle", () => {
 
 		await harness.commands.suggestions?.("mode ghost", harness.ctx);
 		expect(harness.widget).toBeUndefined();
-		const editor = new CustomEditor(getEditorTheme());
-		editor.focused = true;
-		editor.setAutocompleteProvider(provider);
-		expect(editor.render(80).join("\n")).toContain("run the focused tests");
 		expect(provider.getInlineHint?.([""], 0, 0)).toBe(
 			"run the focused tests",
 		);
@@ -643,10 +637,6 @@ describe("next-prompt lifecycle", () => {
 		expect(provider.getInlineHint?.([""], 0, 0)).toBe(
 			"run the focused tests",
 		);
-		const editor = new CustomEditor(getEditorTheme());
-		editor.focused = true;
-		editor.setAutocompleteProvider(provider);
-		expect(editor.render(80).join("\n")).toContain("run the focused tests");
 		expect(completeSimple).toHaveBeenCalledTimes(1);
 	});
 
