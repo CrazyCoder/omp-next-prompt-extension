@@ -310,8 +310,7 @@ describe("next-prompt lifecycle", () => {
 			harness.ctx,
 		);
 
-		harness.editorText = "";
-		expect(harness.terminalInput?.("\x1b[1;1:3C")).toBeUndefined();
+		expect(harness.terminalInput!("\x1b[1;1:3C")).toBeUndefined();
 		expect(harness.editorText).toBe("");
 		expect(harness.widget).toEqual([
 			"↳ next: run the focused tests  (Alt+/ to accept)",
