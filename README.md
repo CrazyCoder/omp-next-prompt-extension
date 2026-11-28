@@ -1,5 +1,7 @@
 # OMP next-prompt extension
 
+> **Retired.** OMP 19 predicts the next prompt itself: the `composer.predictions` setting, on by default, shows a prediction as ghost text in the empty composer, and Tab or Right Arrow inserts it. This extension duplicates that feature and conflicts with it. It sends a second prediction request per turn, and its Right Arrow handler inserts its own suggestion while the composer shows OMP's. Uninstall it with `omp plugin uninstall @crazycoder/omp-next-prompt-extension`.
+
 A native [Oh My Pi](https://omp.sh) extension that predicts the next instruction a user is likely to enter after a completed agent response.
 
 The extension waits for a terminal `agent_end`, skips automatic continuations and queued follow-ups, asks a configurable low-cost model for one short suggestion, and renders it below the editor, as inline ghost text, or in both places.
